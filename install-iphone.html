@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install Lantern on iPhone &mdash; free Safari guide</title>
+  <meta name="description" content="Install Lantern on your iPhone or iPad free. Open the web app in Safari, tap Share, then Add to Home Screen to get the full-screen Lantern app without the App Store.">
+  <meta name="theme-color" content="#0F766E">
+  <link rel="icon" type="image/png" href="icon-512.png">
+  <link rel="apple-touch-icon" href="icon-512.png">
+  <style>
+    :root {
+      --bg: #F4F7F2;
+      --surface: #FCFDF9;
+      --surface-2: #F0F4EF;
+      --ink: #13211D;
+      --muted: #52605B;
+      --line: #D5DED8;
+      --primary: #0F766E;
+      --primary-ink: #FFFFFF;
+      --primary-soft: #CFF5EB;
+      --mint: #5EEAD4;
+      --amber: #F5B94B;
+      --hero-a: #0E5A51;
+      --hero-b: #0F766E;
+      --hero-c: #0B4F47;
+      --shadow: 0 18px 50px rgba(11, 37, 33, .12);
+      --radius: 24px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #061411;
+        --surface: #0B1F1B;
+        --surface-2: #103B36;
+        --ink: #EBF3EE;
+        --muted: #A9BFB8;
+        --line: #1D3A34;
+        --primary: #5EEAD4;
+        --primary-ink: #003730;
+        --primary-soft: #0B4F47;
+        --shadow: 0 18px 50px rgba(0, 0, 0, .45);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(980px, 100% - 40px); margin-inline: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; gap: 14px; height: 66px; }
+    .nav img.logo { height: 30px; width: auto; display: block; }
+    .nav .spacer { flex: 1; }
+    .nav a.link { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; white-space: nowrap; }
+    .nav a.link:hover { color: var(--ink); }
+    .nav .mini {
+      text-decoration: none; font-weight: 700; font-size: 13px;
+      background: var(--primary); color: var(--primary-ink);
+      padding: 8px 14px; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .nav img.logo-dark { display: none; }
+    @media (prefers-color-scheme: dark) {
+      .nav img.logo-light { display: none; }
+      .nav img.logo-dark { display: block; }
+    }
+    @media (max-width: 560px) {
+      .nav a.link { display: none; }
+    }
+
+    .hero { padding: 46px 0 22px; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 34px; align-items: center; }
+    @media (max-width: 780px) { .hero-grid { grid-template-columns: 1fr; gap: 24px; } .hero { padding-top: 30px; } }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+      color: var(--primary);
+      background: color-mix(in srgb, var(--primary-soft) 70%, transparent);
+      border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
+      padding: 7px 12px; border-radius: 999px;
+    }
+    h1 { font-size: clamp(32px, 5.2vw, 52px); line-height: 1.07; letter-spacing: -0.025em; margin: 16px 0 14px; }
+    h1 span { color: var(--primary); }
+    .lede { font-size: clamp(16px, 2vw, 18.5px); color: var(--muted); max-width: 580px; margin: 0 0 24px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      text-decoration: none; font-weight: 700; font-size: 16px;
+      padding: 15px 22px; border-radius: 18px;
+      background: var(--primary); color: var(--primary-ink);
+      box-shadow: 0 10px 24px color-mix(in srgb, var(--primary) 35%, transparent);
+      transition: transform .15s ease, box-shadow .15s ease;
+      text-align: center;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px color-mix(in srgb, var(--primary) 45%, transparent); }
+    .btn.secondary {
+      background: transparent; color: var(--ink);
+      border: 1px solid var(--line); box-shadow: none;
+    }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+    .meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-size: 13.5px; }
+    .meta strong { color: var(--ink); }
+
+    .phone-card {
+      border-radius: 34px;
+      background: linear-gradient(150deg, var(--hero-a), var(--hero-b) 55%, var(--hero-c));
+      padding: 24px;
+      color: #fff;
+      box-shadow: var(--shadow);
+      position: relative; overflow: hidden;
+    }
+    .phone-card::before {
+      content: ""; position: absolute; width: 230px; height: 230px; border-radius: 50%;
+      background: rgba(255,255,255,.06); top: -90px; right: -70px;
+    }
+    .app-head { display: flex; align-items: center; gap: 14px; position: relative; }
+    .app-head img { width: 58px; height: 58px; border-radius: 17px; box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+    .app-head h2 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+    .app-head p { margin: 2px 0 0; color: rgba(255,255,255,.78); font-size: 13.5px; }
+    .share-demo {
+      position: relative; margin-top: 20px; padding: 14px 15px;
+      border-radius: 18px; background: rgba(0,0,0,.18); border: 1px solid rgba(255,255,255,.14);
+      display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 1.45;
+    }
+    .share-demo .share-ico {
+      width: 38px; height: 38px; flex: none; border-radius: 12px;
+      background: #fff; color: #0F766E; display: grid; place-items: center;
+    }
+    .share-demo .share-ico svg { width: 20px; height: 20px; }
+    .share-demo b { color: #fff; }
+    .share-demo small { display: block; margin-top: 3px; color: rgba(255,255,255,.75); font-size: 12.5px; }
+
+    section { padding: 26px 0; }
+    .kicker { color: var(--primary); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; margin: 0 0 8px; }
+    h2.title { font-size: clamp(25px, 3.4vw, 36px); letter-spacing: -.02em; line-height: 1.14; margin: 0 0 10px; }
+    .sub { color: var(--muted); max-width: 680px; margin: 0 0 22px; font-size: 16px; }
+
+    .install {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 30px;
+      padding: 28px; box-shadow: var(--shadow);
+      display: grid; grid-template-columns: 1.05fr .95fr; gap: 28px; align-items: start;
+    }
+    @media (max-width: 780px) { .install { grid-template-columns: 1fr; padding: 21px; } }
+    ol.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 17px; counter-reset: step; }
+    ol.steps li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; counter-increment: step; }
+    ol.steps li::before {
+      content: counter(step);
+      width: 34px; height: 34px; border-radius: 11px;
+      display: grid; place-items: center;
+      background: var(--primary); color: var(--primary-ink); font-weight: 800; font-size: 14px;
+    }
+    ol.steps > li > div > strong { display: block; font-size: 15.5px; color: var(--ink); }
+    ol.steps span { color: var(--muted); font-size: 14px; }
+    ol.steps span strong { color: var(--ink); font-weight: 700; }
+    ol.steps code {
+      font: 13px ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 5px;
+      word-break: break-all;
+    }
+    .filebox {
+      background: var(--surface-2); border: 1px dashed var(--line); border-radius: 20px; padding: 18px;
+    }
+    .filebox .row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 14px; border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+    .filebox .row:last-of-type { border-bottom: 0; }
+    .filebox .row span:first-child { color: var(--muted); }
+    .filebox .row span:last-child { font-weight: 600; text-align: right; }
+    .note { color: var(--muted); font-size: 12.5px; margin-top: 10px; }
+    .callout {
+      margin-top: 18px; padding: 13px 14px; border-radius: 16px;
+      background: var(--primary-soft); color: var(--ink);
+      font-size: 13.5px; line-height: 1.5;
+    }
+    .callout b { color: var(--ink); }
+
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    @media (max-width: 820px) { .cards { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px;
+    }
+    .card .ico {
+      width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+      background: var(--primary-soft); color: var(--primary); margin-bottom: 12px;
+    }
+    .card .ico svg { width: 21px; height: 21px; }
+    .card h3 { margin: 0 0 6px; font-size: 16.5px; letter-spacing: -.01em; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .limit {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 22px;
+    }
+    .limit ul { margin: 0; padding-left: 20px; display: grid; gap: 9px; color: var(--muted); font-size: 14.5px; }
+    .limit li strong { color: var(--ink); }
+
+    details.faq { border-top: 1px solid var(--line); padding: 16px 0; }
+    details.faq:last-of-type { border-bottom: 1px solid var(--line); }
+    details.faq summary { cursor: pointer; font-weight: 700; font-size: 16px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: "+"; color: var(--primary); font-size: 20px; line-height: 1; }
+    details.faq[open] summary::after { content: "-"; }
+    details.faq p { margin: 10px 0 0; color: var(--muted); font-size: 14.5px; max-width: 760px; }
+    details.faq a { color: var(--primary); font-weight: 600; }
+
+    footer { padding: 30px 0 44px; color: var(--muted); font-size: 13.5px; }
+    footer .row { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; }
+    footer a { color: var(--primary); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="./" aria-label="Lantern home"><img class="logo logo-light" src="logo.png" alt="Lantern"></a>
+    <a href="./" aria-label="Lantern home"><img class="logo logo-dark" src="logo-dark.png" alt="Lantern"></a>
+    <span class="spacer"></span>
+    <a class="link" href="./">Android app</a>
+    <a class="mini" href="./iphone/">Open Lantern</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill">iPhone &amp; iPad &middot; Free Safari guide</span>
+        <h1>Install Lantern on your <span>iPhone</span>.</h1>
+        <p class="lede">Lantern for iPhone is the same Online chat in a full-screen web app. Open it in Safari, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong> &mdash; no App Store, no TestFlight and no cost.</p>
+        <div class="cta-row">
+          <a class="btn" href="./iphone/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+            Open Lantern for iPhone
+          </a>
+          <a class="btn secondary" href="#steps">See the steps</a>
+        </div>
+        <div class="meta">
+          <span><strong>Free</strong> &middot; no App Store</span>
+          <span><strong>iOS 15+</strong> &middot; Safari</span>
+          <span><strong>Same account</strong> as Android</span>
+        </div>
+      </div>
+
+      <div class="phone-card" aria-hidden="true">
+        <div class="app-head">
+          <img src="icon-512.png" alt="">
+          <div>
+            <h2>Lantern</h2>
+            <p>Online chat &middot; installs from Safari</p>
+          </div>
+        </div>
+        <div class="share-demo">
+          <span class="share-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m8 8 4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+          </span>
+          <span><b>Tap Share in Safari</b><small>Then choose Add to Home Screen.</small></span>
+        </div>
+        <div class="share-demo">
+          <span class="share-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg>
+          </span>
+          <span><b>Add to Home Screen</b><small>Lantern gets its own Home Screen icon.</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps">
+    <div class="wrap">
+      <p class="kicker">Install in a minute</p>
+      <h2 class="title">Add Lantern to your Home Screen</h2>
+      <p class="sub">Use Safari on iPhone or iPad. If a link opened inside another app (like WhatsApp, Instagram, Facebook or Gmail), tap the browser menu first and choose <strong>Open in Safari</strong>.</p>
+      <div class="install">
+        <div>
+          <ol class="steps">
+            <li>
+              <div><strong>Open Lantern in Safari</strong>
+                <span>On this iPhone, tap <a href="./iphone/" style="color:var(--primary);font-weight:600">Open Lantern for iPhone</a> below or type <code>soulzhmissed.github.io/lantern/iphone/</code> in Safari's address bar. Wait for the sign-in screen to appear.</span>
+              </div>
+            </li>
+            <li>
+              <div><strong>Tap the Share button</strong>
+                <span>It is the square with an upward arrow in Safari's toolbar &mdash; at the bottom on iPhone and at the top on iPad. On newer iOS versions it may be inside the <strong>...</strong> menu.</span>
+              </div>
+            </li>
+            <li>
+              <div><strong>Tap Add to Home Screen</strong>
+                <span>Scroll down the Share sheet until you see <strong>Add to Home Screen</strong> and tap it. The Share sheet's list can be scrolled even when it looks full.</span>
+              </div>
+            </li>
+            <li>
+              <div><strong>Name it Lantern and tap Add</strong>
+                <span>You can keep the name <code>Lantern</code>. The Lantern icon will appear on your Home Screen like an app.</span>
+              </div>
+            </li>
+            <li>
+              <div><strong>Open Lantern from your Home Screen</strong>
+                <span>Launch it from the new icon (not from a Safari tab) and sign in. Use your existing email and password, or create an account and enter the 6-digit code emailed to you.</span>
+              </div>
+            </li>
+          </ol>
+          <div class="cta-row" style="margin-top: 24px;">
+            <a class="btn" href="./iphone/">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+              Open Lantern for iPhone
+            </a>
+          </div>
+          <div class="callout"><b>Tip:</b> Keep this guide open in another Safari tab until Lantern is on your Home Screen. Adding to Home Screen only takes a moment, and you only need to do it once per device.</div>
+        </div>
+
+        <aside class="filebox" aria-label="Lantern for iPhone details">
+          <div class="row"><span>Platform</span><span>iPhone &amp; iPad</span></div>
+          <div class="row"><span>Browser</span><span>Safari (tested path)</span></div>
+          <div class="row"><span>Requires</span><span>iOS / iPadOS 15+ (16+ recommended)</span></div>
+          <div class="row"><span>Type</span><span>Installable web app (PWA)</span></div>
+          <div class="row"><span>Size</span><span>No App Store download</span></div>
+          <div class="row"><span>Price</span><span>Free</span></div>
+          <div class="row"><span>Internet</span><span>Needed for Online chat</span></div>
+          <div class="row"><span>Local Wi-Fi</span><span>Android app only</span></div>
+          <p class="note">Lantern for iPhone is a free web app served over HTTPS from GitHub Pages. It updates itself when you open it online, so there is no app store update to install.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <p class="kicker">What you get on iPhone</p>
+      <h2 class="title">The Online chat Lantern, in your pocket</h2>
+      <p class="sub">Your account and chats are shared with the Android app. Sign in with the same email on either device.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg></div>
+          <h3>1:1 chats &amp; groups</h3>
+          <p>Find people by @username, message one-to-one, and join or start groups of up to 50 people.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+          <h3>Edit &amp; delete messages</h3>
+          <p>Fix a typo in your own messages (marked <em>Edited</em>) or delete them for everyone.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+          <h3>Profile photos</h3>
+          <p>Add, change or remove your photo in Settings. It shows on your profile, chat headers and in search.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6l-5 4H4a1 1 0 0 0-1 1z"/><path d="M14 8a5 5 0 0 1 0 8"/><path d="M17.5 5a9 9 0 0 1 0 14"/></svg></div>
+          <h3>Updates &amp; feedback</h3>
+          <p>Read official app-update news from Lantern's verified accounts and send feedback straight to <strong>@lantern_official</strong>.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
+          <h3>System, Light or Dark</h3>
+          <p>Pick your appearance in Settings. Your choice is saved on the device and applies right away.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Official badges</h3>
+          <p>Verified checks and the gold <strong>Maker of Lantern</strong> tag are managed by the server for Lantern's official accounts only.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap">
+      <p class="kicker">Good to know</p>
+      <h2 class="title">What stays Android-only</h2>
+      <p class="sub">iPhone gets the full Online chat experience. These extras need the Android app:</p>
+      <div class="limit">
+        <ul>
+          <li><strong>Local Wi-Fi chat, calls &amp; notice board.</strong> Phone browsers cannot scan nearby Wi-Fi devices, so the offline Wi-Fi mode and voice calls are Android-only.</li>
+          <li><strong>No push notifications.</strong> Messages arrive while Lantern is open in the foreground. There are no background notifications on the web app.</li>
+          <li><strong>Internet required.</strong> Online chat needs a working connection. If you are offline, the app shell may open, but chats and updates will not load.</li>
+        </ul>
+        <p class="note" style="margin-top: 14px;">A native iPhone app would require a Mac with Xcode and Apple signing (a paid Apple Developer account for App Store distribution). The installable web app is the free path &mdash; same chat backend, no Apple fees.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="help">
+    <div class="wrap" style="max-width: 820px;">
+      <p class="kicker">Troubleshooting</p>
+      <h2 class="title">If something doesn't work</h2>
+      <div style="margin-top: 18px;">
+        <details class="faq" open>
+          <summary>I don't see "Add to Home Screen" in the Share sheet</summary>
+          <p>Make sure you are in <strong>Safari</strong>, not Chrome, Firefox or an in-app browser. Tap the Share button, then scroll the share sheet down past the app icons &mdash; <strong>Add to Home Screen</strong> is usually near the bottom. If it still isn't there, update iOS and try again from the <a href="./iphone/">Lantern page</a>.</p>
+        </details>
+        <details class="faq">
+          <summary>I added Lantern, but it opens in Safari instead of full screen</summary>
+          <p>Open Lantern from the <strong>new icon on your Home Screen</strong>, not from a Safari tab or bookmark. If you opened it from Safari, you are still in the browser. The Home Screen icon opens the standalone version without Safari's toolbar.</p>
+        </details>
+        <details class="faq">
+          <summary>The sign-in code email hasn't arrived</summary>
+          <p>Check your spam or junk folder. The 6-digit code expires after 10 minutes; you can tap <strong>Resend code</strong> after the short cooldown. If you already set a password, sign in with email and password instead &mdash; no code is needed.</p>
+        </details>
+        <details class="faq">
+          <summary>Lantern looks like an old version</summary>
+          <p>Close Lantern completely from the app switcher and open it again while online. You can also open <a href="./iphone/">the iPhone page</a> in Safari and pull down to refresh, then reopen the Home Screen icon. As a last resort, remove the Home Screen icon and add it again.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I use my Android Lantern account on iPhone?</summary>
+          <p>Yes. Sign in with the same email and password. Your username, chats, groups, profile photo and official updates all live in the same Online chat account.</p>
+        </details>
+        <details class="faq">
+          <summary>Does Lantern for iPhone cost anything?</summary>
+          <p>No. It is free, with no ads, subscriptions or in-app purchases. Online chat runs on free-tier infrastructure and the web app is hosted free on GitHub Pages.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="install" style="align-items:center;">
+        <div>
+          <p class="kicker">Also on Android</p>
+          <h2 class="title" style="font-size: clamp(23px, 3vw, 31px);">Want local Wi-Fi mode and calls too?</h2>
+          <p class="sub" style="margin-bottom:16px;">The free Android APK adds offline Wi-Fi chat, voice calls and the notice board on the same Wi-Fi network. Online chat works on both platforms.</p>
+          <a class="btn secondary" href="./">See the Android download</a>
+        </div>
+        <aside class="filebox">
+          <div class="row"><span>Android app</span><span>Lantern-1.0.0.apk &middot; 2.4 MB</span></div>
+          <div class="row"><span>Requires</span><span>Android 8.0 or newer</span></div>
+          <div class="row"><span>Price</span><span>Free</span></div>
+          <p class="note">The Android app and iPhone web app use the same Online chat account, so you can switch between devices.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>Lantern &middot; Free chat &middot; iPhone guide</span>
+    <span><a href="./">Home</a> &middot; <a href="./iphone/">Open Lantern for iPhone</a> &middot; <a href="install-iphone.html">Reload guide</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

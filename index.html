@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lantern &mdash; chat from anywhere, even without internet</title>
-  <meta name="description" content="Lantern is a free Android chat app. Message people 1:1 or in groups from any network, or chat and call on local Wi-Fi when there's no internet. Download the APK free.">
+  <title>Lantern &mdash; free chat on Android and iPhone</title>
+  <meta name="description" content="Lantern is a free chat app. Message people 1:1 or in groups from any network on Android, or install the web app on iPhone from Safari. Android also has local Wi-Fi chat, calls and a notice board when there's no internet.">
   <meta name="theme-color" content="#0F766E">
   <link rel="icon" type="image/png" href="icon-512.png">
   <link rel="apple-touch-icon" href="icon-512.png">
@@ -64,17 +64,22 @@
     .nav { display: flex; align-items: center; gap: 14px; height: 66px; }
     .nav img.logo { height: 30px; width: auto; display: block; }
     .nav .spacer { flex: 1; }
-    .nav a.link { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; }
+    .nav a.link { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; white-space: nowrap; }
     .nav a.link:hover { color: var(--ink); }
+    @media (max-width: 660px) {
+      .nav { gap: 10px; }
+      .nav a.link.optional { display: none; }
+    }
     .nav .mini {
       text-decoration: none; font-weight: 700; font-size: 13px;
       background: var(--primary); color: var(--primary-ink);
       padding: 8px 14px; border-radius: 999px;
+      white-space: nowrap; flex: 0 0 auto;
     }
-    .logo-dark { display: none; }
+    .nav img.logo-dark { display: none; }
     @media (prefers-color-scheme: dark) {
-      .logo-light { display: none; }
-      .logo-dark { display: block; }
+      .nav img.logo-light { display: none; }
+      .nav img.logo-dark { display: block; }
     }
 
     .hero { padding: 58px 0 26px; }
@@ -168,8 +173,14 @@
       display: grid; place-items: center;
       background: var(--primary); color: var(--primary-ink); font-weight: 800; font-size: 14px;
     }
-    ol.steps strong { display: block; font-size: 15.5px; }
+    ol.steps > li > div > strong { display: block; font-size: 15.5px; color: var(--ink); }
     ol.steps span { color: var(--muted); font-size: 14px; }
+    ol.steps span strong { color: var(--ink); font-weight: 700; }
+    ol.steps code {
+      font: 12.5px ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px;
+      padding: 1px 5px; word-break: break-all;
+    }
     .filebox {
       background: var(--surface-2); border: 1px dashed var(--line); border-radius: 20px; padding: 18px;
     }
@@ -185,6 +196,7 @@
       word-break: break-all; color: var(--ink);
     }
     .note { color: var(--muted); font-size: 12.5px; margin-top: 10px; }
+    .faq p a, .sub a, .note a { color: var(--primary); font-weight: 600; }
 
     details.faq { border-top: 1px solid var(--line); padding: 16px 0; }
     details.faq:last-of-type { border-bottom: 1px solid var(--line); }
@@ -206,8 +218,9 @@
     <img class="logo logo-light" src="logo.png" alt="Lantern">
     <img class="logo logo-dark" src="logo-dark.png" alt="Lantern">
     <span class="spacer"></span>
-    <a class="link" href="#features">Features</a>
-    <a class="link" href="#install">How to install</a>
+    <a class="link optional" href="#features">Features</a>
+    <a class="link optional" href="#install">How to install</a>
+    <a class="link" href="install-iphone.html">iPhone</a>
     <a class="mini" href="Lantern-1.0.0.apk" download>Download APK</a>
   </div>
 </header>
@@ -216,19 +229,24 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="pill">Free Android app &middot; v1.0.0</span>
+        <span class="pill">Free Android app &middot; iPhone web app &middot; v1.0.0</span>
         <h1>Chat from anywhere.<br><span>Even without internet.</span></h1>
-        <p class="lede">Lantern is a simple, modern chat app. Message people one-to-one or in groups from any network &mdash; and when there's no internet, phones on the same Wi-Fi can still chat, call and share a notice board.</p>
+        <p class="lede">Lantern is a simple, modern chat app. Message people one-to-one or in groups from any network on Android, or install the web app on your iPhone from Safari. And when there's no internet, Android phones on the same Wi-Fi can still chat, call and share a notice board.</p>
         <div class="cta-row">
           <a class="btn" href="Lantern-1.0.0.apk" download>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
             Download Lantern for Android
           </a>
-          <a class="btn secondary" href="#install">How to install</a>
+          <a class="btn secondary" href="install-iphone.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+            Install on iPhone
+          </a>
+          <a href="#install" style="font-weight:700;font-size:14px;color:var(--primary);text-decoration:none;">Android install steps</a>
         </div>
         <div class="meta">
           <span><strong>2.4 MB</strong> APK</span>
           <span><strong>Android 8.0+</strong></span>
+          <span><strong>iPhone</strong> Safari web app</span>
           <span><strong>Free</strong> &middot; no ads, no subscription</span>
         </div>
       </div>
@@ -238,7 +256,7 @@
           <img src="icon-512.png" alt="">
           <div>
             <h2>Lantern</h2>
-            <p>Online chat &middot; local Wi-Fi optional</p>
+            <p>Online chat &middot; Android &amp; iPhone</p>
           </div>
         </div>
         <div class="bubbles">
@@ -255,7 +273,7 @@
     <div class="wrap">
       <p class="kicker">What's inside</p>
       <h2 class="title">Everything you need to stay in touch</h2>
-      <p class="sub">Online chat is the main experience, with local Wi-Fi as a built-in backup when the internet is down or unavailable.</p>
+      <p class="sub">Online chat is the main experience on Android and iPhone, with local Wi-Fi as a built-in backup on Android when the internet is down or unavailable.</p>
       <div class="cards">
         <div class="card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg></div>
@@ -284,8 +302,8 @@
         </div>
         <div class="card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg></div>
-          <h3>Local Wi-Fi, optional</h3>
-          <p>No internet? Phones on the same Wi-Fi can find each other, message, make voice calls and share announcements without any account.</p>
+          <h3>Local Wi-Fi, optional (Android)</h3>
+          <p>No internet on Android? Phones on the same Wi-Fi can find each other, message, make voice calls and share announcements without any account.</p>
         </div>
       </div>
     </div>
@@ -324,6 +342,40 @@
     </div>
   </section>
 
+  <section id="iphone">
+    <div class="wrap">
+      <div class="install">
+        <div>
+          <p class="kicker">Also on iPhone</p>
+          <h2 class="title" style="font-size: clamp(24px, 3vw, 32px);">Add Lantern to your Home Screen</h2>
+          <p class="sub" style="margin-bottom: 20px;">The same Online chat, delivered as a free installable web app. No App Store and no Apple Developer account &mdash; install it from Safari in about a minute.</p>
+          <ol class="steps">
+            <li><div><strong>Open Lantern in Safari</strong><span>Tap <a href="./iphone/" style="color:var(--primary);font-weight:600">Open Lantern for iPhone</a> (or use <code>soulzhmissed.github.io/lantern/iphone/</code>) and wait for the sign-in screen.</span></div></li>
+            <li><div><strong>Tap the Share button</strong><span>In Safari's toolbar, tap Share &mdash; the square with an upward arrow. On newer iOS it may be inside the <strong>...</strong> menu.</span></div></li>
+            <li><div><strong>Tap Add to Home Screen</strong><span>Scroll the Share sheet down, tap <strong>Add to Home Screen</strong>, keep the name <strong>Lantern</strong>, then tap <strong>Add</strong>.</span></div></li>
+            <li><div><strong>Open it from your Home Screen</strong><span>Sign in with your email and password &mdash; or create an account with a 6-digit email code &mdash; and start chatting.</span></div></li>
+          </ol>
+          <div class="cta-row" style="margin-top: 24px;">
+            <a class="btn" href="./iphone/">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+              Open Lantern for iPhone
+            </a>
+            <a class="btn secondary" href="install-iphone.html">Full iPhone install guide</a>
+          </div>
+        </div>
+        <aside class="filebox" aria-label="iPhone web app details">
+          <div class="row"><span>Platform</span><span>iPhone &amp; iPad (Safari)</span></div>
+          <div class="row"><span>Type</span><span>Installable web app (PWA)</span></div>
+          <div class="row"><span>Requires</span><span>iOS / iPadOS 15+ (16+ recommended)</span></div>
+          <div class="row"><span>Price</span><span>Free &middot; no App Store</span></div>
+          <div class="row"><span>Account</span><span>Same Online chat account as Android</span></div>
+          <div class="row"><span>Local Wi-Fi</span><span>Android app only</span></div>
+          <p class="note">On iPhone, Lantern runs the Online chat experience: 1:1 chats, groups, profile photos, Updates &amp; feedback and System / Light / Dark themes. Local Wi-Fi rooms, calls and the notice board stay Android-only because phone browsers can't scan nearby Wi-Fi devices. See the <a href="install-iphone.html">step-by-step iPhone guide</a> for tips and troubleshooting.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
   <section id="faq">
     <div class="wrap" style="max-width: 880px;">
       <p class="kicker">Good to know</p>
@@ -343,7 +395,7 @@
         </details>
         <details class="faq">
           <summary>Does it work on iPhone?</summary>
-          <p>Not yet. This release is for Android 8.0 and newer. An iPhone/PWA version is planned for later.</p>
+          <p>Yes. Lantern for iPhone is a free installable web app (PWA) with the same Online chats, groups, profile photos, official updates and themes as Android. Open <a href="./iphone/">Lantern in Safari</a>, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong> &mdash; no App Store needed. Follow the <a href="install-iphone.html">iPhone install guide</a> for the exact steps. Local Wi-Fi rooms, voice calls and the notice board remain Android-only.</p>
         </details>
         <details class="faq">
           <summary>Will I lose my chats when I update?</summary>
@@ -356,8 +408,8 @@
 
 <footer>
   <div class="wrap row">
-    <span>Lantern &middot; Free Android chat &middot; v1.0.0</span>
-    <span>Online chat + optional local Wi-Fi</span>
+    <span>Lantern &middot; Free Android app &amp; iPhone web app &middot; v1.0.0</span>
+    <span><a href="install-iphone.html" style="color:inherit;text-decoration:none">iPhone install guide</a> &middot; Online chat + optional local Wi-Fi (Android)</span>
   </div>
 </footer>
 
