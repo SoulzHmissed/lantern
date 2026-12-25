@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f7f2">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Lantern Online — message anyone, from any network.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Lantern">
+  <meta name="application-name" content="Lantern">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <script>
+    /* Apply the saved theme before first paint so nothing flashes. */
+    try {
+      var savedTheme = localStorage.getItem('lantern.theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app" class="app-root"></div>
+  <div id="sheet-root"></div>
+  <div id="toasts" class="toast-stack" role="status" aria-live="polite"></div>
+  <input type="file" id="photo-input" class="photo-file-input" accept="image/*" tabindex="-1" aria-hidden="true">
+  <noscript>
+    <div class="noscript">Lantern needs JavaScript enabled to run. Turn it on in Settings → Safari → Advanced.</div>
+  </noscript>
+  <script src="./config.js"></script>
+  <script src="./core.js"></script>
+  <script src="./chat.js"></script>
+  <script src="./sheets.js"></script>
+  <script src="./auth.js"></script>
+  <script src="./updates.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
