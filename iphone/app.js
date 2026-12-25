@@ -153,6 +153,7 @@ function renderAppShell() {
   if (!app) return;
   app.innerHTML = '' +
     '<div class="app-column">' +
+      '<div class="status-cap" aria-hidden="true"></div>' +
       '<div class="screen" id="main-screen">' +
         '<div class="scroll-area" id="tab-scroll"><div id="tab-view">' + tabMarkup() + '</div></div>' +
         tabBarMarkup() +
@@ -814,13 +815,13 @@ function settingsTabMarkup() {
         '</div>' +
         '<button type="button" class="btn secondary compact" data-action="open-updates">Open</button>' +
       '</div>' +
-      '<div class="setting-row">' +
+      (IS_STANDALONE ? '' : '<div class="setting-row">' +
         '<span class="setting-icon">' + ICONS.share + '</span>' +
         '<div class="setting-text">' +
           '<p class="setting-title">Install Lantern</p>' +
           '<p class="setting-sub">In Safari, tap Share → Add to Home Screen. Lantern then opens full screen from your Home Screen like an app.</p>' +
         '</div>' +
-      '</div>' +
+      '</div>') +
       '<div class="setting-row">' +
         '<span class="setting-icon">' + ICONS.chat + '</span>' +
         '<div class="setting-text">' +

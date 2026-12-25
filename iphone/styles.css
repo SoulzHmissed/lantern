@@ -225,6 +225,24 @@ img {
   background: var(--outer-bg);
 }
 
+/* Installed from the Home Screen: keep the status bar text (white) readable
+   above light-themed pages by continuing the dark outer chrome up there. */
+.status-cap {
+  display: none;
+}
+
+html.standalone .status-cap {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--sat);
+  background: var(--outer-bg);
+  z-index: 60;
+  pointer-events: none;
+}
+
 .app-column {
   position: relative;
   width: 100%;

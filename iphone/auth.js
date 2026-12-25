@@ -269,12 +269,12 @@ function renderAuth(opts = {}) {
   else if (a.step === 'set-password') card = authSetPasswordStepMarkup(a);
   else card = authSigninStepMarkup(a);
 
-  const foot = '' +
+  const foot = IS_STANDALONE ? '' : ('' +
     '<div class="auth-foot">' +
       (IS_IOS
         ? 'Online chat works anywhere. Install Lantern from Safari: tap Share, then “Add to Home Screen”.'
         : 'On iPhone, open this page in Safari and tap Share → “Add to Home Screen” to install Lantern.') +
-    '</div>';
+    '</div>');
 
   app.innerHTML = '' +
     '<div class="app-column"><div class="auth-screen">' +

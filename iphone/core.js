@@ -48,6 +48,7 @@ const IS_IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
   (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const IS_STANDALONE = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
   window.navigator.standalone === true;
+if (IS_STANDALONE) document.documentElement.classList.add('standalone');
 
 function onlineConfigured() {
   return SUPABASE_URL.length > 0 && SUPABASE_KEY.length > 0;
