@@ -1,5 +1,5 @@
 /* Lantern PWA service worker: caches only the app shell. Chat data is never cached. */
-const CACHE = 'lantern-shell-v5';
+const CACHE = 'lantern-shell-v6';
 // No '' entry: some static hosts (e.g. object storage) don't serve index.html
 // for the bare folder URL. Every start path points at index.html explicitly.
 const SHELL = [
